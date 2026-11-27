@@ -1,80 +1,98 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #0b0c10;
-  --color-primary: #0e7490;
-  --color-primary-dim: #155e75;
-  --color-accent: #7c3aed;
-  --color-surface: #f5f6f8;
-  --color-surface-light: #eceef2;
-  --color-border: #e3e6eb;
-  --color-muted: #5b6472;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cream: #fff1e1;
+  --color-cream-deep: #f5e4cc;
+  --color-ink: #282538;
+  --color-navy: #00557d;
+  --color-sky: #71a5c0;
+  --color-orange: #f59024;
+  --color-yellow: #ffcb5f;
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-}
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-muted: color-mix(in srgb, #282538 62%, #fff1e1);
+  --color-border: color-mix(in srgb, #282538 14%, transparent);
+  --color-surface: #fff1e1;
+  --color-surface-warm: color-mix(in srgb, #fff1e1 70%, #ffcb5f);
 
-::selection {
-  background: var(--color-primary);
-  color: var(--color-background);
+  --font-sans: var(--font-poppins);
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: hidden;
 }
 
-@keyframes grid-move {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(40px); }
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 1; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
 }
 
-.animate-grid { animation: grid-move 4s linear infinite; }
-.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-.animate-float { animation: float 6s ease-in-out infinite; }
-
-.gradient-text {
-  background: linear-gradient(135deg, #0e7490 0%, #7c3aed 50%, #0e7490 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradient-shift 4s ease infinite;
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
 }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% center; }
-  50% { background-position: 100% center; }
-  100% { background-position: 0% center; }
+@keyframes pulse-organic {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(14, 116, 144, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 116, 144, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
 }
 
-.card-glow:hover {
-  box-shadow: 0 12px 30px rgba(14, 116, 144, 0.12);
-  border-color: rgba(14, 116, 144, 0.35);
+.animate-pulse-organic {
+  animation: pulse-organic 5s ease-in-out infinite;
 }
 
-.noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+.text-balance {
+  text-wrap: balance;
+}
+
+.editorial-display {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.card-lift {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(40, 37, 56, 0.08);
 }

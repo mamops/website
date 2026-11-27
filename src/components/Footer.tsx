@@ -1,52 +1,49 @@
 import Link from "next/link";
-import Image from "next/image";
+import { MamopsMark } from "@/components/MamopsMark";
+import { BrandLogo } from "@/components/BrandLogo";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const footerLinks = {
-  company: [
-    { href: "/about", label: "About" },
-    { href: "/services", label: "Services" },
-    { href: "/work", label: "Work" },
-    { href: "/contact", label: "Contact" },
-  ],
-  services: [
-    { href: "/services#web-development", label: "Web & App Development" },
-    { href: "/services#ai-integration", label: "AI Integration" },
-    { href: "/services#ux-ui-design", label: "UX/UI Design" },
-    { href: "/services#cloud-infrastructure", label: "Cloud & Infrastructure" },
-    { href: "/services#consulting", label: "Consulting" },
+  explore: [
+    { href: "/about/", label: "About" },
+    { href: "/services/", label: "What we do" },
+    { href: "/work/", label: "Work" },
+    { href: "/contact/", label: "Contact" },
   ],
 };
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-10 lg:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-10">
-          <div className="md:col-span-2">
-            <Link href="/" className="inline-flex items-center mb-4" aria-label="mamops home">
-              <Image
-                src="/website/logo-wordmark.png"
-                alt="mamops"
-                width={1024}
-                height={416}
-                className="h-7 w-auto"
-              />
-            </Link>
-            <p className="text-sm text-muted max-w-sm leading-relaxed">
-              Full-stack development, AI integration, and cloud infrastructure
-              for founders who need to ship. Senior engineers, one team, no
-              handoffs.
+    <footer className="relative mt-24 overflow-x-clip bg-ink text-cream">
+      <div
+        className="pointer-events-none absolute -right-16 top-24 opacity-[0.1]"
+        aria-hidden
+      >
+        <MamopsMark className="h-52 w-auto md:h-60" variant="cream" />
+      </div>
+
+      <div className="relative mx-auto max-w-[90rem] px-6 lg:px-10 py-16 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-7">
+            <div className="mb-8">
+              <BrandLogo variant="dark" size="footer" linkToHome />
+            </div>
+            <p className="max-w-md text-lg leading-relaxed text-cream/80">
+              We make custom software — for clients who need clarity, craft,
+              and people they actually want in the room.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold mb-4">Company</h3>
+          <div className="lg:col-span-2">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-yellow">
+              Explore
+            </h3>
             <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
+              {footerLinks.explore.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted hover:text-foreground transition-colors"
+                    className="text-cream/75 hover:text-cream transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -55,33 +52,30 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold mb-4">Services</h3>
-            <ul className="space-y-2">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="lg:col-span-3">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-yellow">
+              Say hello
+            </h3>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="text-xl font-semibold hover:text-yellow transition-colors"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <p className="mt-4 text-sm text-cream/60">Remote-first · Worldwide</p>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-muted">
-            &copy; {new Date().getFullYear()} Mamops. All rights reserved.
+        <div className="mt-14 flex flex-col gap-4 border-t border-cream/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-cream/50">
+            © {new Date().getFullYear()} Mamops
           </p>
-          <div className="flex gap-4">
+          <div className="flex gap-3">
             <a
               href="https://github.com/mamops"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted hover:text-foreground transition-colors"
+              className="rounded-full border border-cream/20 p-2.5 text-cream/70 hover:border-yellow hover:text-yellow transition-colors"
               aria-label="GitHub"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -92,7 +86,7 @@ export function Footer() {
               href="https://linkedin.com/company/mamops"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted hover:text-foreground transition-colors"
+              className="rounded-full border border-cream/20 p-2.5 text-cream/70 hover:border-yellow hover:text-yellow transition-colors"
               aria-label="LinkedIn"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">

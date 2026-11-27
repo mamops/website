@@ -1,108 +1,63 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
+import { MamopsMark } from "@/components/MamopsMark";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { fadeUp } from "@/lib/motion";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export default function Contact() {
   return (
-    <div className="relative pt-32 pb-20">
-      <section className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Left side */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="text-sm font-mono text-primary mb-3 block">{"// contact"}</span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-              Let&apos;s build
+    <div className="pt-32 pb-24 lg:pt-40">
+      <section className="mx-auto max-w-[90rem] px-6 lg:px-10">
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionLabel>Contact</SectionLabel>
+            <h1 className="mt-4 editorial-display">
+              Tell us what&apos;s
               <br />
-              <span className="gradient-text">something great</span>
+              <span className="text-navy">stuck.</span>
             </h1>
-            <p className="text-lg text-muted leading-relaxed mb-12">
-              Have a project in mind? Need an MVP, an AI feature, or your
-              infrastructure sorted out? Drop us a line — we respond within 24
-              hours.
+            <p className="mt-8 text-lg text-muted leading-relaxed">
+              Modernizing operations, launching a product, or untangling a
+              technical mess — we respond within a day, usually from the person
+              who&apos;d actually build with you.
             </p>
 
-            <div className="space-y-8">
-              <motion.div custom={1} initial="hidden" animate="visible" variants={fadeUp}>
-                <h3 className="text-sm font-semibold mb-2 text-primary font-mono">
-                  Email
-                </h3>
+            <motion.div custom={0} initial="hidden" animate="visible" variants={fadeUp} className="mt-12 space-y-8">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wide text-navy">Email</p>
                 <a
-                  href="mailto:hello@mamops.dev"
-                  className="text-2xl font-semibold hover:text-primary transition-colors"
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="mt-2 block text-2xl font-semibold hover:text-orange transition-colors"
                 >
-                  hello@mamops.dev
+                  {CONTACT_EMAIL}
                 </a>
-              </motion.div>
+              </div>
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wide text-navy">Where</p>
+                <p className="mt-2 text-muted">Remote-first · Workshops on-site when it helps</p>
+              </div>
+            </motion.div>
 
-              <motion.div custom={2} initial="hidden" animate="visible" variants={fadeUp}>
-                <h3 className="text-sm font-semibold mb-2 text-primary font-mono">
-                  Location
-                </h3>
-                <p className="text-muted">Remote-first, worldwide</p>
-              </motion.div>
-
-              <motion.div custom={3} initial="hidden" animate="visible" variants={fadeUp}>
-                <h3 className="text-sm font-semibold mb-2 text-primary font-mono">
-                  Social
-                </h3>
-                <div className="flex gap-4">
-                  <a
-                    href="https://github.com/mamops"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-lg border border-border bg-surface hover:border-primary/30 transition-colors"
-                    aria-label="GitHub"
-                  >
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://linkedin.com/company/mamops"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-lg border border-border bg-surface hover:border-primary/30 transition-colors"
-                    aria-label="LinkedIn"
-                  >
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg>
-                  </a>
-                </div>
-              </motion.div>
+            <div className="mt-16 hidden lg:block opacity-80">
+              <MamopsMark className="h-40" animated />
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right side - form */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            transition={{ delay: 0.15 }}
           >
             <form
-              action="mailto:hello@mamops.dev"
+              action={`mailto:${CONTACT_EMAIL}`}
               method="post"
               encType="text/plain"
-              className="p-6 lg:p-8 rounded-xl border border-border bg-surface shadow-sm space-y-6"
+              className="space-y-6 rounded-[2rem] border border-ink/10 bg-cream-deep/35 p-8 lg:p-10 shadow-[0_20px_60px_rgba(40,37,56,0.06)]"
             >
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="name" className="block text-sm font-semibold mb-2">
                   Name
                 </label>
                 <input
@@ -110,16 +65,12 @@ export default function Contact() {
                   id="name"
                   name="name"
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-4 py-3 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
                   placeholder="Your name"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="email" className="block text-sm font-semibold mb-2">
                   Email
                 </label>
                 <input
@@ -127,37 +78,28 @@ export default function Contact() {
                   id="email"
                   name="email"
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-4 py-3 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
                   placeholder="you@company.com"
                 />
               </div>
-
               <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium mb-2"
-                >
-                  Subject
+                <label htmlFor="subject" className="block text-sm font-semibold mb-2">
+                  What brings you here?
                 </label>
                 <select
                   id="subject"
                   name="subject"
-                  className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                  className="w-full rounded-2xl border border-ink/15 bg-cream/50 px-4 py-3 focus:border-navy focus:outline-none"
                 >
-                  <option value="general">General inquiry</option>
-                  <option value="web">Web &amp; App Development</option>
-                  <option value="ai">AI Integration</option>
-                  <option value="design">UX/UI Design</option>
-                  <option value="cloud">Cloud &amp; Infrastructure</option>
-                  <option value="consulting">Consulting</option>
+                  <option value="general">General conversation</option>
+                  <option value="product">New product or platform</option>
+                  <option value="modernize">Modernize operations</option>
+                  <option value="ai">AI integration</option>
+                  <option value="advisory">Advisory / workshop</option>
                 </select>
               </div>
-
               <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
+                <label htmlFor="message" className="block text-sm font-semibold mb-2">
                   Message
                 </label>
                 <textarea
@@ -165,21 +107,18 @@ export default function Contact() {
                   name="message"
                   rows={5}
                   required
-                  className="w-full px-4 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
-                  placeholder="Tell us about your project..."
+                  className="w-full resize-none rounded-2xl border border-ink/15 bg-cream/50 px-4 py-3 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
+                  placeholder="What should we know?"
                 />
               </div>
-
               <button
                 type="submit"
-                className="w-full px-6 py-3 bg-primary text-background font-medium rounded-lg hover:bg-primary-dim transition-colors"
+                className="w-full rounded-full bg-navy py-3.5 text-sm font-semibold text-cream hover:bg-ink transition-colors"
               >
                 Send message
               </button>
-
-              <p className="text-xs text-muted text-center">
-                This form opens your email client. We typically respond within
-                24 hours.
+              <p className="text-center text-xs text-muted">
+                Opens your email client — we typically reply within 24 hours.
               </p>
             </form>
           </motion.div>

@@ -1,47 +1,53 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const description =
-  "Mamops is a senior engineering team that ships full-stack web apps, integrates AI the right way, and runs on AWS, Azure, and Supabase. From first commit to production.";
+  "We make custom software. We work with established businesses to modernize operations, improve processes, and ship work that holds up — with AI in the loop, not at the center.";
 
-const ogDescription =
-  "Full-stack development, AI integration, UX/UI, and cloud infrastructure — built by senior engineers, for founders who need to move fast.";
+export const viewport: Viewport = {
+  themeColor: "#FFF1E1",
+};
 
 export const metadata: Metadata = {
-  title: "Mamops | We Build Your MVP. AI-Native. Production-Ready.",
+  metadataBase: new URL("https://mamops.com"),
+  title: {
+    default: "Mamops — We make custom software",
+    template: "%s · Mamops",
+  },
   description,
   openGraph: {
-    title: "Mamops | Engineering That Ships",
-    description: ogDescription,
+    title: "Mamops — We make custom software",
+    description,
     siteName: "Mamops",
     type: "website",
     images: [
       {
-        url: "/website/og-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "mamops",
+        alt: "Mamops",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mamops | Engineering That Ships",
-    description: ogDescription,
-    images: ["/website/og-image.png"],
+    title: "Mamops",
+    description,
+    images: ["/og-image.png"],
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml", sizes: "180x180" }],
+    shortcut: "/icon.svg",
   },
 };
 
@@ -53,9 +59,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-cream text-ink">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

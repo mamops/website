@@ -1,114 +1,101 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about/", label: "About" },
+  { href: "/services/", label: "What we do" },
+  { href: "/work/", label: "Work" },
+  { href: "/contact/", label: "Contact" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl shadow-[0_1px_0_rgba(0,212,255,0.08)]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex h-14 items-center justify-between">
-          <Link href="/" className="flex items-center group" aria-label="mamops home">
-            <Image
-              src="/website/logo-wordmark.png"
-              alt="mamops"
-              width={1024}
-              height={416}
-              priority
-              className="h-6 w-auto transition-transform duration-300 group-hover:scale-105"
-            />
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <nav className="mx-auto max-w-[90rem] px-6 lg:px-10">
+        <div className="mt-4 flex min-h-[4.75rem] items-center justify-between rounded-full border border-ink/10 bg-cream/95 px-6 shadow-[0_8px_32px_rgba(40,37,56,0.06)] backdrop-blur-md">
+          <BrandLogo variant="light" size="nav" linkToHome />
 
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-4 py-2 text-sm text-muted hover:text-foreground transition-colors rounded-lg hover:bg-surface-light"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              className="ml-4 px-4 py-2 text-sm font-medium bg-primary text-background rounded-lg hover:bg-primary-dim transition-colors"
-            >
-              Get in touch
-            </Link>
+          <div className="hidden lg:flex items-center gap-1">
+            {navLinks.map((link) => {
+              const active =
+                link.href === "/"
+                  ? pathname === "/" || pathname === ""
+                  : pathname?.startsWith(link.href.replace(/\/$/, ""));
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-navy/10 text-navy"
+                      : "text-muted hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <div className="ml-3">
+              <ButtonLink href="/contact/" variant="secondary" className="!py-2.5 !px-5 !text-sm">
+                Start a conversation
+              </ButtonLink>
+            </div>
           </div>
 
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-muted hover:text-foreground transition-colors"
+            className="lg:hidden rounded-full p-2.5 text-ink hover:bg-ink/5"
+            aria-expanded={isOpen}
             aria-label="Toggle menu"
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               {isOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               )}
             </svg>
           </button>
         </div>
-      </div>
+      </nav>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border bg-background/95 backdrop-blur-xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="lg:hidden mx-6 mt-2 rounded-3xl border border-ink/10 bg-cream p-4 shadow-lg"
           >
-            <div className="px-6 py-4 space-y-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-4 py-3 text-muted hover:text-foreground hover:bg-surface-light rounded-lg transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
+            {navLinks.map((link) => (
               <Link
-                href="/contact"
+                key={link.href}
+                href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block px-4 py-3 mt-2 text-center text-sm font-medium bg-primary text-background rounded-lg hover:bg-primary-dim transition-colors"
+                className="block rounded-2xl px-4 py-3 text-base font-medium text-ink hover:bg-navy/5"
               >
-                Get in touch
+                {link.label}
               </Link>
+            ))}
+            <div className="mt-3 px-2">
+              <ButtonLink href="/contact/" variant="secondary" className="w-full">
+                Start a conversation
+              </ButtonLink>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 }
