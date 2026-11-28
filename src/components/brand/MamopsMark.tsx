@@ -6,6 +6,8 @@ type MamopsMarkProps = {
   className?: string;
   variant?: "navy" | "cream" | "duo" | "dark";
   animated?: boolean;
+  /** When animated, center the floating wrapper on small screens. */
+  centerOnMobile?: boolean;
 };
 
 /** Organic M mark extracted from brand SVGs */
@@ -13,6 +15,7 @@ export function MamopsMark({
   className = "h-24 w-auto",
   variant = "duo",
   animated = false,
+  centerOnMobile = false,
 }: MamopsMarkProps) {
   const fillSolid =
     variant === "cream" || variant === "dark" ? "#FFF1E1" : "#282538";
@@ -54,7 +57,11 @@ export function MamopsMark({
 
   return (
     <motion.div
-      className="inline-block"
+      className={
+        centerOnMobile
+          ? "mx-auto block w-fit max-lg:translate-x-7"
+          : "inline-block"
+      }
       animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
       transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
     >

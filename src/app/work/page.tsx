@@ -2,18 +2,30 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { LaptopFrame } from "@/components/work/LaptopFrame";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
 const projects = [
+  {
+    name: "Mebelmajstor",
+    tagline: "Furniture cleaning — booking and ops in one product.",
+    description:
+      "Booking, admin, profit tracking, and notifications — one product instead of scattered spreadsheets.",
+    accent: "bg-yellow",
+    span: "lg:col-span-7 lg:row-span-2",
+    link: { label: "mebelmajstor.com", href: "https://www.mebelmajstor.com/" },
+    ownProduct: false,
+    preview: "/work/mebelmajstor-preview.jpg",
+  },
   {
     name: "Tablabaki",
     tagline: "Regional backgammon online — rules engine included.",
     description:
       "A fully web-based platform with variants that aren’t documented anywhere else. Real-time play, profiles, and backends built to stay consistent under load.",
     accent: "bg-sky",
-    span: "lg:col-span-7 lg:row-span-2",
+    span: "lg:col-span-5",
     link: { label: "tablabaki.com", href: "https://tablabaki.com" },
+    ownProduct: true,
   },
   {
     name: "Rendalone",
@@ -23,15 +35,7 @@ const projects = [
     accent: "bg-orange",
     span: "lg:col-span-5",
     link: { label: "rendalone.com", href: "https://rendalone.com" },
-  },
-  {
-    name: "Mebelmaster",
-    tagline: "Operations for a dry-cleaning business.",
-    description:
-      "Booking, admin, profit tracking, and notifications — one product instead of scattered spreadsheets.",
-    accent: "bg-yellow",
-    span: "lg:col-span-5",
-    link: null,
+    ownProduct: true,
   },
 ];
 
@@ -39,15 +43,15 @@ export default function Work() {
   return (
     <div className="overflow-x-hidden pt-32 pb-24 lg:pt-40">
       <section className="mx-auto max-w-[90rem] px-6 lg:px-10 mb-14">
-        <SectionLabel>Work</SectionLabel>
-        <h1 className="mt-4 editorial-display max-w-3xl">
+        <h1 className="editorial-display max-w-3xl">
           Live products.
           <br />
           <span className="text-orange">Still ours to run.</span>
         </h1>
         <p className="mt-8 max-w-2xl text-lg text-muted leading-relaxed">
-          Deployed systems we still maintain — the same discipline we bring to
-          client work.
+          Mebelmajstor is live work we built for a client and still maintain.
+          Tablabaki and Rendalone are our own products — same end-to-end
+          discipline, still running in production.
         </p>
       </section>
 
@@ -61,11 +65,21 @@ export default function Work() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
               className={`flex flex-col justify-between rounded-[2rem] border border-ink/10 bg-cream-deep/40 p-8 md:p-10 ${project.span} ${
-                i === 0 ? "min-h-[22rem] lg:min-h-[28rem]" : ""
+                i === 0 ? "min-h-[22rem] lg:min-h-0" : ""
               }`}
             >
               <div>
-                <div className={`mb-6 h-1.5 w-12 rounded-full ${project.accent}`} />
+                <div className="mb-6 flex flex-wrap items-center gap-3">
+                  <div
+                    aria-hidden
+                    className={`h-1.5 w-12 rounded-full ${project.accent}`}
+                  />
+                  {project.ownProduct && (
+                    <span className="rounded-full border border-ink/15 bg-cream/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-navy">
+                      Our own product
+                    </span>
+                  )}
+                </div>
                 <h2
                   className={`font-semibold text-ink ${
                     i === 0 ? "text-3xl md:text-4xl lg:text-5xl" : "text-2xl md:text-3xl"
@@ -82,12 +96,23 @@ export default function Work() {
                   {project.description}
                 </p>
               </div>
+
+              {"preview" in project && project.preview && (
+                <div className="my-10 flex flex-1 items-center justify-center px-2 md:my-12">
+                  <LaptopFrame
+                    src={project.preview}
+                    alt={`${project.name} website`}
+                    className="w-full max-w-[19rem] sm:max-w-xs md:max-w-sm lg:max-w-md"
+                  />
+                </div>
+              )}
+
               {project.link && (
                 <a
                   href={project.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 font-semibold text-navy hover:text-orange"
+                  className="mt-auto inline-flex items-center gap-2 font-semibold text-navy hover:text-orange"
                 >
                   {project.link.label}
                   <span aria-hidden>↗</span>
@@ -103,10 +128,10 @@ export default function Work() {
         <div className="mt-8 flex justify-center gap-4 flex-wrap">
           <ButtonLink href="/contact/">Start a project</ButtonLink>
           <Link
-            href="/services/"
+            href="/about/"
             className="inline-flex items-center rounded-full px-6 py-3 font-semibold text-navy hover:text-orange"
           >
-            Our capabilities
+            How we work
           </Link>
         </div>
       </section>

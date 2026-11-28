@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MamopsMark } from "@/components/MamopsMark";
+import { MamopsMark } from "@/components/brand/MamopsMark";
 
 type BrandLogoProps = {
   variant: "light" | "dark";

@@ -1,3 +1,5 @@
 # Optional: enforce apex host (also set in Cloudflare dashboard → Redirect Rules)
 https://www.mamops.com/* https://mamops.com/:splat 301
 /favicon.ico /icon.svg 200
+/services /about/ 301
+/services/ /about/ 301
