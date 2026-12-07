@@ -138,7 +138,6 @@ export default function About() {
             &ldquo;They transformed a complex, manual workflow into a reliable solution and continue to manage its 
             ongoing operations, giving us complete peace of mind&rdquo;
           </i>
-          <p className="mt-6 text-muted">That&apos;s the bar we hold ourselves to.</p>
         </div>
       </section>
     </div>
