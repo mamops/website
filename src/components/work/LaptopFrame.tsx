@@ -6,7 +6,7 @@ type LaptopFrameProps = {
   className?: string;
 };
 
-/** Simple laptop mockup — screen + base, no external assets. */
+/** Simple laptop mockup: screen + base, no external assets. */
 export function LaptopFrame({ src, alt, className = "" }: LaptopFrameProps) {
   return (
     <div className={`relative w-full ${className}`}>

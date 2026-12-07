@@ -70,7 +70,7 @@ export function NotFoundContent() {
                 className="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
               >
                 We couldn&apos;t find what you asked for. It may have moved, or
-                the link might be out of date — same as a product code that
+                the link might be out of date, same as a product code that
                 never made it into the catalog.
               </motion.p>
 

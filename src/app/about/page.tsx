@@ -9,7 +9,7 @@ import { fadeUp } from "@/lib/motion";
 const principles = [
   {
     title: "Start in the operation",
-    body: "We follow a real order and SKU path first — inboxes, spreadsheets, ERP, exceptions — before we scope software.",
+    body: "We follow a real order and SKU path first: inboxes, spreadsheets, ERP, exceptions, before we scope software.",
   },
   {
     title: "Small team, no relay",
@@ -21,7 +21,7 @@ const principles = [
   },
   {
     title: "Ship and stay",
-    body: "We deploy, measure, and keep improving — client systems and our own products at the same standard.",
+    body: "We deploy, measure, and keep improving client systems and our own products at the same standard.",
   },
 ];
 
@@ -29,17 +29,17 @@ const team = [
   {
     name: "Mario",
     role: "Senior Software Engineer · Azure",
-    bio: "Turns messy business logic into systems that deploy cleanly — architecture, backend, and the integrations everyone else avoids.",
+    bio: "Turns messy business logic into systems that deploy cleanly: architecture, backend, and the integrations everyone else avoids.",
   },
   {
     name: "Ana",
     role: "UI/UX · 3D & Motion",
-    bio: "Makes complex software feel approachable — research-led interface design, 3D, and motion when the product needs more than flat screens.",
+    bio: "Makes complex software feel approachable with research-led interface design, 3D, and motion when the product needs more than flat screens.",
   },
   {
     name: "Filip",
     role: "Senior Software Engineer · AWS",
-    bio: "Same senior engineering bar as the rest of the team — cloud-native on AWS, reliable deployments, and backends built to stay operable.",
+    bio: "Same senior engineering bar as the rest of the team: cloud-native on AWS, reliable deployments, and backends built to stay operable.",
   },
   {
     name: "Mihail",
@@ -69,7 +69,7 @@ export default function About() {
             </p>
             <p className="mt-8 text-lg leading-relaxed text-muted md:text-xl">
               We specialize in understanding how orders, product data, and ERPs actually behave in
-              distribution and manufacturing — the inboxes, spreadsheets, and
+              distribution and manufacturing: the inboxes, spreadsheets, and
               exceptions that never make it into the demo.
             </p>
             <motion.div custom={2} initial="hidden" animate="visible" variants={fadeUp} className="mt-10">

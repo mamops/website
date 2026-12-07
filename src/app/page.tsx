@@ -10,7 +10,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 const approach = [
   {
     title: "Map the handoffs",
-    body: "We trace a real order and a product record end to end — inbox, spreadsheet, ERP, and out the door — with the people who do the work.",
+    body: "We trace a real order and a product record end to end: inbox, spreadsheet, ERP, and out the door, with the people who do the work.",
   },
   {
     title: "Fix the data spine",
@@ -48,7 +48,7 @@ export default function Home() {
                 variants={fadeUp}
                 className="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
               >
-                We build it, test it, and keep it running — and we also build
+                We build it, test it, and keep it running, and we also build
                 custom software when the problem doesn&apos;t fit an off-the-shelf
                 tool.
               </motion.p>
@@ -126,18 +126,23 @@ export default function Home() {
             viewport={{ once: true }}
             className="relative overflow-hidden rounded-[2.5rem] bg-orange px-8 py-16 md:px-16 md:py-20"
           >
-            <MamopsMark
-              className="absolute -right-8 -top-8 h-40 opacity-20 md:h-56"
-              variant="cream"
-            />
-            <h2 className="relative max-w-2xl text-3xl font-semibold leading-tight md:text-4xl lg:text-5xl">
+            <div
+              className="pointer-events-none absolute bottom-0 right-0 translate-x-[20%] translate-y-[22%] sm:translate-x-[22%] sm:translate-y-[24%] md:bottom-auto md:right-auto md:translate-x-0 md:translate-y-0 md:-bottom-[28%] md:-right-[14%] lg:-bottom-[26%] lg:-right-[12%]"
+              aria-hidden
+            >
+              <MamopsMark
+                className="h-[clamp(9.5rem,38vw,13.5rem)] w-auto max-w-none opacity-[0.24] sm:h-[clamp(11rem,40vw,16rem)] sm:opacity-[0.22] md:h-[clamp(14rem,42vw,32rem)] md:translate-x-[8%] lg:h-[clamp(18rem,38vw,36rem)]"
+                variant="cream"
+              />
+            </div>
+            <h2 className="relative z-10 max-w-2xl max-sm:max-w-[calc(100%-4.5rem)] text-3xl font-semibold leading-tight md:max-w-2xl md:text-4xl lg:text-5xl">
               Ready to stop re-keying orders?
             </h2>
-            <p className="relative mt-4 max-w-lg text-lg text-ink/80">
+            <p className="relative z-10 mt-4 max-w-lg max-sm:max-w-[calc(100%-4.5rem)] text-lg text-ink/80 md:max-w-lg">
               Tell us where orders and product data break. We&apos;ll reply like
               humans, not a ticket queue.
             </p>
-            <div className="relative mt-10">
+            <div className="relative z-10 mt-10">
               <ButtonLink href="/contact/" variant="primary" className="!bg-ink !text-cream">
                 {CONTACT_EMAIL}
               </ButtonLink>

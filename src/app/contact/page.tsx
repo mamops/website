@@ -18,7 +18,7 @@ export default function Contact() {
             </h1>
             <p className="mt-8 text-lg text-muted leading-relaxed">
               Orders stuck in email, product data split across spreadsheets, or
-              an ERP nobody wants to touch — we respond within a day, usually
+              an ERP nobody wants to touch. We respond within a day, usually
               from the person who&apos;d actually build with you.
             </p>
 
@@ -104,7 +104,7 @@ export default function Contact() {
                 Book a 20-minute call
               </button>
               <p className="text-center text-xs text-muted">
-                Call booking coming soon — reach us at{" "}
+                Call booking coming soon. Reach us at{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="font-semibold text-navy hover:text-orange"

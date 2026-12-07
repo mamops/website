@@ -8,9 +8,9 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 const projects = [
   {
     name: "Mebelmajstor",
-    tagline: "Furniture cleaning — booking and ops in one product.",
+    tagline: "Furniture cleaning: booking and ops in one product.",
     description:
-      "Booking, admin, profit tracking, and notifications — one product instead of scattered spreadsheets.",
+      "Booking, admin, profit tracking, and notifications in one product instead of scattered spreadsheets.",
     accent: "bg-yellow",
     span: "lg:col-span-7 lg:row-span-2",
     link: { label: "mebelmajstor.com", href: "https://www.mebelmajstor.com/" },
@@ -19,7 +19,7 @@ const projects = [
   },
   {
     name: "Tablabaki",
-    tagline: "Regional backgammon online — rules engine included.",
+    tagline: "Regional backgammon online, rules engine included.",
     description:
       "A fully web-based platform with variants that aren’t documented anywhere else. Real-time play, profiles, and backends built to stay consistent under load.",
     accent: "bg-sky",
@@ -31,7 +31,7 @@ const projects = [
     name: "Rendalone",
     tagline: "Browser-based video editing.",
     description:
-      "Composition, frames, and rendering kept aligned across every layer of the product — that spine came first.",
+      "Composition, frames, and rendering kept aligned across every layer of the product; that spine came first.",
     accent: "bg-orange",
     span: "lg:col-span-5",
     link: { label: "rendalone.com", href: "https://rendalone.com" },
@@ -50,7 +50,7 @@ export default function Work() {
         </h1>
         <p className="mt-8 max-w-2xl text-lg text-muted leading-relaxed">
           Mebelmajstor is live work we built for a client and still maintain.
-          Tablabaki and Rendalone are our own products — same end-to-end
+          Tablabaki and Rendalone are our own products, same end-to-end
           discipline, still running in production.
         </p>
       </section>

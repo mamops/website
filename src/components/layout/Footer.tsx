@@ -11,17 +11,31 @@ const footerLinks = {
   ],
 };
 
+const footerMarkMobile = (
+  <MamopsMark
+    className="h-[clamp(18rem,54vw,26rem)] w-auto max-w-none translate-x-[26%] opacity-[0.12] sm:h-[clamp(20rem,50vw,28rem)]"
+    variant="cream"
+  />
+);
+
+const footerMarkDesktop = (
+  <MamopsMark
+    className="h-[clamp(14rem,34vw,32rem)] w-auto max-w-none translate-x-[8%] opacity-[0.12] xl:h-[clamp(18rem,28vw,36rem)]"
+    variant="cream"
+  />
+);
+
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-x-clip bg-ink text-cream">
+    <footer className="relative mt-24 overflow-hidden bg-ink text-cream">
       <div
-        className="pointer-events-none absolute -right-16 top-24 opacity-[0.1]"
+        className="pointer-events-none absolute bottom-0 right-0 hidden translate-x-[18%] translate-y-[20%] lg:block lg:translate-x-0 lg:translate-y-0 lg:-bottom-[26%] lg:-right-[6%]"
         aria-hidden
       >
-        <MamopsMark className="h-52 w-auto md:h-60" variant="cream" />
+        {footerMarkDesktop}
       </div>
 
-      <div className="relative mx-auto max-w-[90rem] px-6 lg:px-10 py-16 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-[90rem] px-6 py-16 lg:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <div className="mb-8">
@@ -29,36 +43,44 @@ export function Footer() {
             </div>
             <p className="max-w-md text-lg leading-relaxed text-cream/80">
               Order and product-data automation for distributors and
-              manufacturers — built by a calm, senior team you&apos;ll want in
+              manufacturers, built by a calm, senior team you&apos;ll want in
               the room.
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-yellow">
-              Explore
-            </h3>
-            <ul className="space-y-2">
-              {footerLinks.explore.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-cream/75 hover:text-cream transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="relative lg:col-span-2">
+            <div className="relative z-10 max-lg:max-w-[56%] sm:max-lg:max-w-[60%]">
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-yellow">
+                Explore
+              </h3>
+              <ul className="space-y-2">
+                {footerLinks.explore.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-cream/75 transition-colors hover:text-cream"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div
+              className="pointer-events-none absolute top-0 right-0 translate-x-[24%] lg:hidden"
+              aria-hidden
+            >
+              {footerMarkMobile}
+            </div>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="relative z-10 lg:col-span-3">
             <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-yellow">
               Say hello
             </h3>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-xl font-semibold hover:text-yellow transition-colors"
+              className="text-xl font-semibold transition-colors hover:text-yellow"
             >
               {CONTACT_EMAIL}
             </a>
@@ -75,7 +97,7 @@ export function Footer() {
               href="https://linkedin.com/company/mamops"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-cream/20 p-2.5 text-cream/70 hover:border-yellow hover:text-yellow transition-colors"
+              className="rounded-full border border-cream/20 p-2.5 text-cream/70 transition-colors hover:border-yellow hover:text-yellow"
               aria-label="LinkedIn"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">

@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://mamops.com";
 export const SITE_NAME = "Mamops";
 
-export const defaultTitle = "Mamops — Custom software for distributors and manufacturers";
+export const defaultTitle = "Mamops | Custom software for distributors and manufacturers";
 
 export const defaultDescription =
-  "Mamops builds order and product-data automation for distributors and manufacturers — custom software that maps real handoffs, fixes the data spine, and automates repetitive work. Based in Ljubljana and Skopje.";
+  "Mamops builds order and product-data automation for distributors and manufacturers: custom software that maps real handoffs, fixes the data spine, and automates repetitive work. Based in Ljubljana and Skopje.";
 
 export const ogImageAlt =
-  "Mamops — Build. Improve. Innovate. Next era software for distributors and manufacturers.";
+  "Mamops: Build. Improve. Innovate. Next era software for distributors and manufacturers.";
 
 export const OG_IMAGE = {
   url: "/og-image.jpg",
